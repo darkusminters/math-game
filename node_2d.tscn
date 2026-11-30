@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c0rwdfi8wmtoe" path="res://Map/tilemap cave.png" id="3_d21ai"]
 [ext_resource type="PackedScene" uid="uid://d3yiphalxuk0x" path="res://pretinieks.tscn" id="5_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://c3yr20p17qb1" path="res://window.tscn" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://r31ycxr6nvfc" path="res://cave.tscn" id="8_rj586"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rj586"]
 texture = ExtResource("1_d21ai")
@@ -186,9 +187,6 @@ sources/3 = SubResource("TileSetAtlasSource_0hol4")
 sources/0 = SubResource("TileSetAtlasSource_rj586")
 sources/1 = SubResource("TileSetAtlasSource_4d7sh")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6scv1"]
-radius = 17.0
-
 [node name="Node2D" type="Node2D" unique_id=528579679]
 y_sort_enabled = true
 position = Vector2(-2, -30)
@@ -215,11 +213,6 @@ scale = Vector2(0.395, 0.395)
 [node name="Popup" parent="." unique_id=1771798651 instance=ExtResource("6_kdubu")]
 position = Vector2(627, 245)
 
-[node name="Cave2D" type="Area2D" parent="." unique_id=2127639057]
-
-[node name="Scenechangecave" type="CollisionShape2D" parent="Cave2D" unique_id=663593509]
-top_level = true
-position = Vector2(750, 98)
-shape = SubResource("CircleShape2D_6scv1")
+[node name="Cave2D" parent="." unique_id=1215429234 instance=ExtResource("8_rj586")]
 
 [connection signal="start_math_battle" from="Enemy2D" to="." method="_on_enemy_2d_start_math_battle"]
