@@ -5,7 +5,7 @@ extends Node2D
 @onready var math_window: Window = $Popup/Window
 @onready var cave_trigger: Area2D = $Cave2D
 
-@export_file("*.tscn") var cave_scene := "res://YOUR_CAVE_SCENE.tscn"
+var cave_scene := "res://inside_cave.tscn"
 
 const IRIS_SHADER := """
 shader_type canvas_item;
