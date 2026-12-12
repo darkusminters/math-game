@@ -2,18 +2,33 @@
 extends CharacterBody2D
 
 @export var speed: float = 45
+
+@export var max_health: int = 100
+var health: int = 100
+
 var can_move: bool = true
-# Automatically grab a reference to your AnimatedSprite2D node
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
 	add_to_group("player")
+	health = max_health
 
+func take_damage(amount: int) -> void:
+	health -= amount
+	health = max(health, 0)
+	print("Player HP: ", health)
+	
+	if health <= 0:
+		print("Player defeated!")
+		
+		
 func _physics_process(_delta: float) -> void:
 	if not can_move:
 		velocity = Vector2.ZERO
 		animated_sprite.play("Idle")
 		return
+		
 	var current_direction = get_input()
 	move_and_slide()
 	update_animation(current_direction)

@@ -28,6 +28,8 @@ size = Vector2(146, 88)
 
 [node name="Enemy2D" type="CharacterBody2D" unique_id=1128578531]
 script = ExtResource("1_n2fv5")
+max_health = 30
+damage = 6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1033422297]
 sprite_frames = SubResource("SpriteFrames_8cnpf")
