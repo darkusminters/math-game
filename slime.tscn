@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ctu3718mbmy6a"]
+
+[ext_resource type="Script" uid="uid://rgjocmarwq10" path="res://enemy_2d.gd" id="1_2d52u"]
+[ext_resource type="Texture2D" uid="uid://btyd47m34usaj" path="res://Sprites/Pretinieki/slime.png" id="2_5jc4t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jc4t"]
+atlas = ExtResource("2_5jc4t")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8cnpf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jc4t")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8lgum"]
+radius = 13.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lgum"]
+size = Vector2(146, 88)
+
+[node name="Enemy2D" type="CharacterBody2D" unique_id=1128578531]
+script = ExtResource("1_2d52u")
+max_health = 30
+damage = 6
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1033422297]
+sprite_frames = SubResource("SpriteFrames_8cnpf")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016567938]
+shape = SubResource("CircleShape2D_8lgum")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1155997937]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1938888115]
+shape = SubResource("RectangleShape2D_8lgum")
+
+[connection signal="body_entered" from="Area2D" to="." method="battle_started"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

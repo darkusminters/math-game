@@ -113,3 +113,44 @@ func _on_cave_entered(body: Node2D) -> void:
 	tw.tween_callback(mat.set_shader_parameter.bind("center", Vector2(0.5, 0.5)))
 	tw.tween_property(mat, "shader_parameter/radius", 2.5, 0.8)
 	tw.tween_callback(layer.queue_free)
+
+
+func _on_slime_start_math_battle(enemy: Variant) -> void:
+	current_enemy = enemy
+	player.can_move = true
+	# Turn off camera drag so it doesn't fight our centering animation
+	camera.drag_horizontal_enabled = false
+	camera.drag_vertical_enabled = false
+	# Find the exact middle point between the player and the enemy
+	var midpoint: Vector2 = (player.global_position + enemy.global_position) / 2.0
+	
+	var tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	# set_parallel(true) makes the zoom AND the centering move happen at the exact same time!
+	tween.set_parallel(true)
+	tween.tween_property(camera, "zoom", battle_zoom, 0.5)
+	tween.tween_property(camera, "global_position", midpoint, 0.5)
+	
+	await tween.finished
+	math_window.popup_centered()
+
+
+
+func _on_golem_start_math_battle(enemy: Variant) -> void:
+	current_enemy = enemy
+	player.can_move = true
+	# Turn off camera drag so it doesn't fight our centering animation
+	camera.drag_horizontal_enabled = false
+	camera.drag_vertical_enabled = false
+	# Find the exact middle point between the player and the enemy
+	var midpoint: Vector2 = (player.global_position + enemy.global_position) / 2.0
+	
+	var tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	# set_parallel(true) makes the zoom AND the centering move happen at the exact same time!
+	tween.set_parallel(true)
+	tween.tween_property(camera, "zoom", battle_zoom, 0.5)
+	tween.tween_property(camera, "global_position", midpoint, 0.5)
+	
+	await tween.finished
+	math_window.popup_centered()

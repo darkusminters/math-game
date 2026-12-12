@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://qxcp2l6sl7q" path="res://node_2d.gd" id="1_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://h6gckadj37sk" path="res://main.tscn" id="3_0hol4"]
 [ext_resource type="PackedScene" uid="uid://d3yiphalxuk0x" path="res://pretinieks.tscn" id="5_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://ctu3718mbmy6a" path="res://slime.tscn" id="6_4d7sh"]
 [ext_resource type="PackedScene" uid="uid://c3yr20p17qb1" path="res://window.tscn" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://hkn2nu3frcac" path="res://golem.tscn" id="7_ir8iy"]
 [ext_resource type="PackedScene" uid="uid://r31ycxr6nvfc" path="res://cave.tscn" id="8_rj586"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rj586"]
@@ -270,7 +272,14 @@ position = Vector2(680, 245)
 
 [node name="Enemy2D" parent="." unique_id=1128578531 instance=ExtResource("5_q6r6c")]
 position = Vector2(733, 246.99998)
-scale = Vector2(0.395, 0.395)
+scale = Vector2(0.545, 0.545)
+
+[node name="Slime" parent="." unique_id=2003408896 instance=ExtResource("6_4d7sh")]
+position = Vector2(732, 285.00003)
+scale = Vector2(0.315, 0.315)
+
+[node name="Golem" parent="." unique_id=1189357073 instance=ExtResource("7_ir8iy")]
+position = Vector2(732, 343)
 
 [node name="Popup" parent="." unique_id=1771798651 instance=ExtResource("6_kdubu")]
 position = Vector2(627, 245)
@@ -278,3 +287,5 @@ position = Vector2(627, 245)
 [node name="Cave2D" parent="." unique_id=1215429234 instance=ExtResource("8_rj586")]
 
 [connection signal="start_math_battle" from="Enemy2D" to="." method="_on_enemy_2d_start_math_battle"]
+[connection signal="start_math_battle" from="Slime" to="." method="_on_slime_start_math_battle"]
+[connection signal="start_math_battle" from="Golem" to="." method="_on_golem_start_math_battle"]

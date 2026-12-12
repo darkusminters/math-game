@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c3yr20p17qb1"]
 
 [ext_resource type="Script" uid="uid://puvd8oeiid3j" path="res://window.gd" id="1_mvsta"]
+[ext_resource type="Script" uid="uid://dbff86p8bsdjs" path="res://empty_slot.gd" id="2_nfq5s"]
+[ext_resource type="Script" uid="uid://cnv6mdv0bx7bh" path="res://number_tile.gd" id="3_srjdr"]
 
 [node name="Popup" type="Camera2D" unique_id=1771798651]
 process_mode = 3
@@ -14,26 +16,36 @@ always_on_top = true
 transparent = true
 script = ExtResource("1_mvsta")
 
-[node name="Label" type="Label" parent="Window" unique_id=456604001]
-offset_left = 2.0
-offset_right = 111.0
-offset_bottom = 24.0
-text = "_ + 3 = 7"
-horizontal_alignment = 1
-
-[node name="LineEdit" type="LineEdit" parent="Window" unique_id=1857644572]
-offset_left = 20.0
-offset_top = 27.0
-offset_right = 88.5
-offset_bottom = 58.0
-alignment = 1
-
 [node name="Button" type="Button" parent="Window" unique_id=1734080265]
 offset_left = 116.0
 offset_top = 28.0
 offset_right = 190.0
 offset_bottom = 59.0
 text = "PABEIGT"
+
+[node name="QuestionContainer" type="HBoxContainer" parent="Window" unique_id=477932944]
+offset_left = 1.0
+offset_top = -28.0
+offset_right = 200.525
+offset_bottom = 65.0
+
+[node name="LeftLabel" type="Label" parent="Window/QuestionContainer" unique_id=579918803]
+layout_mode = 2
+text = "2 +"
+
+[node name="EmptySlot" type="Panel" parent="Window/QuestionContainer" unique_id=1026800458]
+custom_minimum_size = Vector2(55, 45)
+layout_mode = 2
+script = ExtResource("2_nfq5s")
+
+[node name="RightLabel" type="Label" parent="Window/QuestionContainer" unique_id=370064775]
+layout_mode = 2
+text = "= 5"
+
+[node name="NumberTile" type="Button" parent="Window/QuestionContainer" unique_id=1464948201]
+layout_mode = 2
+text = "3"
+script = ExtResource("3_srjdr")
 
 [connection signal="about_to_popup" from="Window" to="Window" method="_on_about_to_popup"]
 [connection signal="close_requested" from="Window" to="Window" method="_on_close_requested"]
