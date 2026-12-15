@@ -2,8 +2,8 @@ extends Window
 
 signal math_solved
 
-@onready var left_label: Label = $QuestionContainer/LeftLabel
-@onready var right_label: Label = $QuestionContainer/RightLabel
+@onready var left_label: Label = $VBoxContainer/QuestionContainer/LeftLabel
+@onready var right_label: Label = $VBoxContainer/QuestionContainer/RightLabel
 
 var questions = [
 	{"left": "2 +", "right": "= 5", "answer": 3},
@@ -35,8 +35,3 @@ func check_answer(answer: int) -> void:
 		math_solved.emit()
 	else:
 		print("Wrong answer! Try again.")
-
-
-func _on_button_pressed() -> void:
-	# Temporary test: pressing the button checks the answer 3.
-	check_answer(3)

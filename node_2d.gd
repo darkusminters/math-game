@@ -54,6 +54,7 @@ func _on_enemy_2d_start_math_battle(enemy: Node2D) -> void:
 	tween.tween_property(camera, "global_position", midpoint, 0.5)
 	
 	await tween.finished
+	math_window.new_question()
 	math_window.popup_centered()
 
 # ANSWERED -> RESET CAMERA -> ENEMY DIES
@@ -132,6 +133,7 @@ func _on_slime_start_math_battle(enemy: Variant) -> void:
 	tween.tween_property(camera, "global_position", midpoint, 0.5)
 	
 	await tween.finished
+	math_window.new_question()
 	math_window.popup_centered()
 
 
@@ -153,4 +155,5 @@ func _on_golem_start_math_battle(enemy: Variant) -> void:
 	tween.tween_property(camera, "global_position", midpoint, 0.5)
 	
 	await tween.finished
+	math_window.new_question()
 	math_window.popup_centered()

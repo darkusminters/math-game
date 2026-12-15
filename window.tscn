@@ -11,42 +11,62 @@ process_mode = 3
 transparent_bg = true
 oversampling_override = 1.0
 initial_position = 1
-size = Vector2i(200, 60)
+size = Vector2i(200, 80)
 always_on_top = true
 transparent = true
 script = ExtResource("1_mvsta")
 
-[node name="Button" type="Button" parent="Window" unique_id=1734080265]
-offset_left = 116.0
-offset_top = 28.0
-offset_right = 190.0
-offset_bottom = 59.0
-text = "PABEIGT"
+[node name="VBoxContainer" type="VBoxContainer" parent="Window" unique_id=1083639804]
+offset_top = -10.0
+offset_right = 208.0
+offset_bottom = 80.0
 
-[node name="QuestionContainer" type="HBoxContainer" parent="Window" unique_id=477932944]
-offset_left = 1.0
-offset_top = -28.0
-offset_right = 200.525
-offset_bottom = 65.0
+[node name="QuestionContainer" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=477932944]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2.165, -3.475)
+offset_transform_scale = Vector2(1.1, 1.1)
+alignment = 1
 
-[node name="LeftLabel" type="Label" parent="Window/QuestionContainer" unique_id=579918803]
+[node name="LeftLabel" type="Label" parent="Window/VBoxContainer/QuestionContainer" unique_id=579918803]
 layout_mode = 2
 text = "2 +"
 
-[node name="EmptySlot" type="Panel" parent="Window/QuestionContainer" unique_id=1026800458]
+[node name="EmptySlot" type="Panel" parent="Window/VBoxContainer/QuestionContainer" unique_id=1026800458]
 custom_minimum_size = Vector2(55, 45)
 layout_mode = 2
 script = ExtResource("2_nfq5s")
 
-[node name="RightLabel" type="Label" parent="Window/QuestionContainer" unique_id=370064775]
+[node name="RightLabel" type="Label" parent="Window/VBoxContainer/QuestionContainer" unique_id=370064775]
 layout_mode = 2
 text = "= 5"
 
-[node name="NumberTile" type="Button" parent="Window/QuestionContainer" unique_id=1464948201]
+[node name="AnswersContainer" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=730139537]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2.5, 0)
+offset_transform_scale = Vector2(1.06, 1.06)
+alignment = 1
+
+[node name="NumberTile" type="Button" parent="Window/VBoxContainer/AnswersContainer" unique_id=1464948201]
 layout_mode = 2
 text = "3"
 script = ExtResource("3_srjdr")
 
+[node name="NumberTile2" type="Button" parent="Window/VBoxContainer/AnswersContainer" unique_id=1381845662]
+layout_mode = 2
+text = "6"
+script = ExtResource("3_srjdr")
+
+[node name="NumberTile3" type="Button" parent="Window/VBoxContainer/AnswersContainer" unique_id=1683658286]
+layout_mode = 2
+text = "5"
+script = ExtResource("3_srjdr")
+
+[node name="NumberTile4" type="Button" parent="Window/VBoxContainer/AnswersContainer" unique_id=866618005]
+layout_mode = 2
+text = "2"
+script = ExtResource("3_srjdr")
+
 [connection signal="about_to_popup" from="Window" to="Window" method="_on_about_to_popup"]
 [connection signal="close_requested" from="Window" to="Window" method="_on_close_requested"]
-[connection signal="pressed" from="Window/Button" to="Window" method="_on_button_pressed"]

@@ -13,7 +13,7 @@ func _ready() -> void:
 	health = max_health
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int) -> void:	
 	health -= amount
 	health = max(health, 0)
 

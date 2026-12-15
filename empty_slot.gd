@@ -5,4 +5,4 @@ func _can_drop_data(_at_position: Vector2, data) -> bool:
 
 
 func _drop_data(_at_position: Vector2, data) -> void:
-	get_parent().get_parent().check_answer(data)
+	get_node("../../..").check_answer(data)
